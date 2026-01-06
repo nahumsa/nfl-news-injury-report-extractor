@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=nfl_injuries
+      - POSTGRES_HOST=postgres
+      - news_data_api_key=${news_data_api_key}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:18
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=nfl_injuries
+    ports:
+      - "5432:5432"
